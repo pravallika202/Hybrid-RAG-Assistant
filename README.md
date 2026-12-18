@@ -132,7 +132,7 @@ Tunable values live in `src/config.py`:
 | `top_k` | `4` chunks per retriever |
 | `bm25_weight` / `vector_weight` | `0.4` / `0.6` |
 | `embedding_model` | `models/gemini-embedding-001` |
-| `llm_model` | `gemini-2.5-flash` |
+| `llm_model` | `gemini-3.5-flash-lite` |
 | `max_question_length` | `500` |
 
 **Tuning tips:** raise `bm25_weight` if exact terms matter most, raise `vector_weight` if questions are phrased differently from the report. Changing the chunk settings requires re-running ingestion.
