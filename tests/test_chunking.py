@@ -1,8 +1,8 @@
 """Tests for fixed chunking (no API key needed)."""
 from langchain_core.documents import Document
 
-from src.config import SETTINGS
-from src.ingestion import fixed_chunking
+from rag.config import SETTINGS
+from rag.ingestion import fixed_chunking
 
 
 def test_chunks_respect_fixed_size():

@@ -3,11 +3,11 @@ import logging
 
 import streamlit as st
 
-from src.config import SETTINGS
-from src.exceptions import RAGError
-from src.ingestion import run_ingestion
-from src.rag_chain import RAGAssistant
-from src.retrieval import build_hybrid_retriever
+from rag.config import SETTINGS
+from rag.exceptions import RAGError
+from rag.ingestion import run_ingestion
+from rag.rag_chain import RAGAssistant
+from rag.retrieval import build_hybrid_retriever
 
 logging.basicConfig(level=logging.INFO)
 

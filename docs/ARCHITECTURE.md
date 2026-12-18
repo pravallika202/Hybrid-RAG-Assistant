@@ -12,11 +12,11 @@ Question -> validate_question
 ## Modules
 | File | Responsibility |
 |---|---|
-| `src/config.py` | Settings, API key from environment |
-| `src/ingestion.py` | Load PDF, fixed chunking, build and load index |
-| `src/retrieval.py` | Hybrid retriever (keyword + semantic) |
-| `src/rag_chain.py` | Input validation, prompt, LCEL chain |
-| `src/exceptions.py` | Custom exceptions |
+| `rag/config.py` | Settings, API key from environment |
+| `rag/ingestion.py` | Load PDF, fixed chunking, build and load index |
+| `rag/retrieval.py` | Hybrid retriever (keyword + semantic) |
+| `rag/rag_chain.py` | Input validation, prompt, LCEL chain |
+| `rag/exceptions.py` | Custom exceptions |
 | `app.py` | Streamlit UI |
 | `main.py` | Command-line interface |
 

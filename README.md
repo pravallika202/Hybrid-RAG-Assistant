@@ -41,7 +41,7 @@ hybrid_rag/
 ├── requirements-dev.txt   # + pytest
 ├── pyproject.toml
 ├── .env.example           # copy to .env
-├── src/
+├── rag/
 │   ├── config.py          # settings, API key from environment
 │   ├── ingestion.py       # load PDF, fixed chunking, build/load index
 │   ├── retrieval.py       # hybrid retriever (BM25 + FAISS)
@@ -61,8 +61,8 @@ hybrid_rag/
 1. **Get a free API key:** <https://aistudio.google.com/apikey>
 2. **Clone and install**
    ```bash
-   git clone https://github.com/pravallika202/Hybrid-RAG-Assistant.git
-   cd Hybrid-RAG-Assistant
+   git clone https://github.com/pravallika202/Hybrid-RAG-Assistant-2026
+   cd Hybrid-RAG-Assistant-2026
    python -m pip install -r requirements.txt
    ```
 3. **Configure**
@@ -72,10 +72,10 @@ hybrid_rag/
    ```
 4. **Add the data:** download `Invest Telangana Global Summit 2026 Report.pdf` from
    <https://github.com/list-tuple/Dec2026_Internship> and place it in `data/`.
-   If the file name differs, update `pdf_path` in `src/config.py`.
+   If the file name differs, update `pdf_path` in `rag/config.py`.
 5. **Build the index** (required once, the index is not stored in git)
    ```bash
-   python -m src.ingestion
+   python -m rag.ingestion
    ```
 6. **Run**
    ```bash
@@ -110,7 +110,7 @@ Everything is stored in `index_store/`:
 
 To start fresh, delete `index_store/` and run ingestion again.
 
-## How fixed chunking works (`src/ingestion.py`)
+## How fixed chunking works (`rag/ingestion.py`)
 
 1. Pages are loaded with `PyPDFLoader`.
 2. `CharacterTextSplitter(separator="", chunk_size=1000, chunk_overlap=200)` cuts the text into windows of at most 1000 characters; each window overlaps the previous one by 200 characters so sentences at a boundary are not lost.
@@ -124,7 +124,7 @@ Secrets come from `.env`:
 |---|---|
 | `GOOGLE_API_KEY` | required (`GEMINI_API_KEY` is also accepted) |
 
-Tunable values live in `src/config.py`:
+Tunable values live in `rag/config.py`:
 
 | Setting | Default |
 |---|---|
@@ -157,10 +157,10 @@ The tests cover input validation and fixed chunking and need no API key.
 
 | Problem | Fix |
 |---|---|
-| `PDF not found` | Put the PDF in `data/` and make sure `pdf_path` in `src/config.py` matches its name. |
+| `PDF not found` | Put the PDF in `data/` and make sure `pdf_path` in `rag/config.py` matches its name. |
 | `GOOGLE_API_KEY is not set` | Create `.env` from `.env.example` and add your key (no quotes or spaces around `=`). |
-| `Vector index not found` | Run `python -m src.ingestion` or click **Build / Rebuild index**. |
-| `404 model not found` | Model names change; set `llm_model` / `embedding_model` in `src/config.py` to a currently available Gemini model. |
+| `Vector index not found` | Run `python -m rag.ingestion` or click **Build / Rebuild index**. |
+| `404 model not found` | Model names change; set `llm_model` / `embedding_model` in `rag/config.py` to a currently available Gemini model. |
 | `429 RESOURCE_EXHAUSTED` | Free-tier quota reached. Wait a minute and retry. |
 | "Something went wrong" in the UI | Check the terminal running Streamlit for the full error. |
 
@@ -172,4 +172,4 @@ The tests cover input validation and fixed chunking and need no API key.
 - **Other vector stores:** replace FAISS with Chroma in `ingestion.py` and `retrieval.py`.
 
 ## Author
-B.Pravallika (https://github.com/pravallika202/Hybrid-RAG-Assistant)
+B.Pravallika (https://github.com/pravallika202/Hybrid-RAG-Assistant-2026)

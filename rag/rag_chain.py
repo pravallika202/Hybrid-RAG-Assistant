@@ -10,8 +10,8 @@ from langchain_core.retrievers import BaseRetriever
 from langchain_google_genai import ChatGoogleGenerativeAI
 
 
-from src.config import SETTINGS, get_api_key
-from src.exceptions import InvalidQueryError, RetrievalError
+from rag.config import SETTINGS, get_api_key
+from rag.exceptions import InvalidQueryError, RetrievalError
 
 logger = logging.getLogger(__name__)
 

@@ -5,9 +5,9 @@ from langchain.retrievers import EnsembleRetriever
 from langchain_community.retrievers import BM25Retriever
 from langchain_core.retrievers import BaseRetriever
 
-from src.config import SETTINGS
-from src.exceptions import IngestionError, RetrievalError
-from src.ingestion import load_chunks, load_vector_store
+from rag.config import SETTINGS
+from rag.exceptions import IngestionError, RetrievalError
+from rag.ingestion import load_chunks, load_vector_store
 
 logger = logging.getLogger(__name__)
 

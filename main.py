@@ -8,10 +8,10 @@ import argparse
 import logging
 import sys
 
-from src.exceptions import RAGError
-from src.ingestion import run_ingestion
-from src.rag_chain import RAGAssistant
-from src.retrieval import build_hybrid_retriever
+from rag.exceptions import RAGError
+from rag.ingestion import run_ingestion
+from rag.rag_chain import RAGAssistant
+from rag.retrieval import build_hybrid_retriever
 
 
 def main() -> int:

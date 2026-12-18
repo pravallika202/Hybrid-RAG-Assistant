@@ -10,8 +10,8 @@ from langchain_core.documents import Document
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_text_splitters import CharacterTextSplitter
 
-from src.config import SETTINGS, get_api_key
-from src.exceptions import IngestionError
+from rag.config import SETTINGS, get_api_key
+from rag.exceptions import IngestionError
 
 logger = logging.getLogger(__name__)
 

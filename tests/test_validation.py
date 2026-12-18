@@ -1,9 +1,9 @@
 """Tests for input validation (no API key needed)."""
 import pytest
 
-from src.config import SETTINGS
-from src.exceptions import InvalidQueryError
-from src.rag_chain import validate_question
+from rag.config import SETTINGS
+from rag.exceptions import InvalidQueryError
+from rag.rag_chain import validate_question
 
 
 def test_valid_question_is_stripped():
