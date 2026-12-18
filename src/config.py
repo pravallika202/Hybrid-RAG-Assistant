@@ -37,10 +37,12 @@ SETTINGS = Settings()
 
 
 def get_api_key() -> str:
-    """Read the API key from the environment (never hard-code it)."""
-    key = os.getenv("GEMInI_API_KEY", "").strip()
+    """Read the API key from the environment."""
+    key = os.getenv("GEMINI_API_KEY", "").strip()
+
     if not key:
         raise EnvironmentError(
-            "GEMINI_API_KEY is not set. Create a .env file (see .env.example)."
+            "GEMINI_API_KEY is not set. Create a .env file."
         )
+
     return key
